@@ -11,6 +11,7 @@ image: "/images/photos/gaffe.webp"
 imageAlt: "A packed, red-lit warehouse dancefloor at Gaffe, the crowd in silhouette under exposed ducts and speakers"
 imageCredit: "Gaffe"
 heroPos: "center 40%"
+featured: true
 ---
 
 You don’t build a club on the city’s industrial edge and hope for footfall. In fact you probably shouldn’t expect a venue in the vast complex of Meridian Water to prove a cash cow anytime soon.
