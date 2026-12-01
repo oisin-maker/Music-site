@@ -79,17 +79,8 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', mon
           <h2 class="label" style="margin:0;font-size:14px">50 of the month</h2>
           <span class="muted" style="font-size:12px">Curated by the writers</span>
         </div>
-        <div class="pl" data-src={`https://open.spotify.com/embed/playlist/${playlist.spotifyId}?utm_source=generator`}>
-          <span class="art art-c pl-art"><img src="/images/photos/studio.webp" alt="Black-and-white photo of two people in a home studio, one at a keyboard and screen, one standing by the speakers" loading="lazy" /></span>
-          <span class="pl-body">
-            <span class="serif pl-title">{playlist.title}</span>
-            <span class="pl-note">The player loads from Spotify when you press play, which lets Spotify set cookies. <a href="/privacy#spotify">More</a></span>
-            <span class="pl-actions">
-              <button type="button" class="btn btn-red pl-load">Play here</button>
-              <a class="btn pl-open" href={`https://open.spotify.com/playlist/${playlist.spotifyId}`} target="_blank" rel="noopener">Open in Spotify ↗</a>
-            </span>
-          </span>
-        </div>
+        <iframe class="pl-frame" title={`${playlist.title} on Spotify`} src={`https://open.spotify.com/embed/playlist/${playlist.spotifyId}?utm_source=generator`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <a class="btn btn-red pl-open" href={`https://open.spotify.com/playlist/${playlist.spotifyId}`} target="_blank" rel="noopener">Listen on Spotify ↗</a>
       </div>
     </section>
 
@@ -128,17 +119,8 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', mon
   .tile:hover .tile-title { color: var(--red); }
   .badge { position: absolute; top: 12px; right: 12px; min-width: 46px; height: 46px; padding: 0 6px; border-radius: 999px; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; font-size: 18px; }
   .scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); overflow-x: auto; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  .pl { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 8px; background: var(--ink); color: var(--paper); }
-  .pl-art { flex: none; width: 88px; height: 88px; }
-  .pl-body { display: flex; flex-direction: column; gap: 8px; }
-  .pl-title { font-weight: 700; font-size: 22px; }
-  .pl-note { font-size: 12px; color: #B9B2A8; }
-  .pl-note a { text-decoration: underline; text-underline-offset: 3px; }
-  .pl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pl-open { color: var(--paper); border-color: var(--paper); }
-  .pl-open:hover { color: #FF8A8A; }
-  .pl iframe { width: 100%; height: 380px; border: 0; border-radius: 8px; }
-  .pl.loaded { display: block; padding: 0; background: transparent; }
+  .pl-frame { display: block; width: 100%; flex: 1; min-height: 452px; border: 0; border-radius: 12px; background: #282828; }
+  .pl-open { align-self: flex-start; }
   .wire-card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 200px; padding: 20px; border-right: 1px solid var(--red-soft); }
   .src-badge { width: 40px; height: 40px; border-radius: 999px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--cond); font-weight: 700; font-size: 12px; }
   @media (max-width: 900px) {
@@ -148,18 +130,3 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', mon
   }
 </style>
 
-<script>
-  // Load the Spotify player only when the reader asks for it (Spotify sets cookies once it loads).
-  document.querySelectorAll<HTMLElement>('.pl').forEach((box) => {
-    box.querySelector('.pl-load')?.addEventListener('click', () => {
-      const frame = document.createElement('iframe');
-      frame.src = box.dataset.src || '';
-      frame.title = 'Small Rooms 50 on Spotify';
-      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-      frame.loading = 'lazy';
-      box.replaceChildren(frame);
-      box.classList.add('loaded');
-      frame.focus();
-    });
-  });
-</script>
