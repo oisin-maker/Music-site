@@ -22,6 +22,8 @@ const formats = [
 const wants = [
   ['A small room in every borough.', 'Tell us about the venue at the end of your road.'],
   ['Nights made by and for', 'LGBTQ+ Londoners.'],
+  ['Music from every culture London calls home:', 'diaspora nights, community halls, and the sounds and scenes the mainstream overlooks.'],
+  ['Neurodivergent artists, audiences and nights:', 'relaxed gigs, quiet spaces and the people making going out work differently.'],
   ['The jobs that make a night work:', 'bar staff, sound engineers, promoters, door teams, cleaners.'],
   ['Getting there and getting home:', 'night buses, last trains, the walk.'],
   ['Rooms under threat:', 'closures, licensing fights and the campaigns to save them.'],
@@ -79,7 +81,10 @@ const faqs = [
     </section>
 
     <section class="oc-sec oc-split" aria-labelledby="want">
-      <h2 id="want">What we want <em>more of</em></h2>
+      <div>
+        <h2 id="want">What we want <em>more&nbsp;of</em></h2>
+        <p class="oc-want-note">London is one of the most diverse cities in the world, and music is naturally diverse. But that doesn’t show up in music media on its own. It needs to be said, and acted on with purpose, so these are the stories we’re actively looking for.</p>
+      </div>
       <ul class="oc-wants">
         {wants.map(([b, t]) => <li><strong>{b}</strong> {t}</li>)}
       </ul>
@@ -189,6 +194,7 @@ const faqs = [
   .oc-num { font-size: 11px; color: var(--red); }
 
   .oc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
+  .oc-want-note { margin: 18px 0 0; max-width: 420px; font-size: 14px; }
   .oc-wants { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .oc-wants li { padding: 14px 0; border-bottom: 1px solid var(--red-soft); font-size: 14px; }
 
