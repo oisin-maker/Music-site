@@ -109,4 +109,44 @@ export const venueAccess = {
     extras: ['General enquiries: shoreditch@boxpark.co.uk'],
     source: 'https://www.boxpark.co.uk/venues/shoreditch/contact', sourceLabel: 'Boxpark',
   },
+  'Troubadour': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Hootananny': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'MOTH Club': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Jago Bar': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Electric Brixton': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Social': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Windmill': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Shacklewell Arms': {
+    level: 'unknown', checked: '1 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
 };

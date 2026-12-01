@@ -29,7 +29,7 @@ const roads = majorRoads.map(line);
 const river = line(thames);
 // A few faint area names so the pins have context. Positions are lat/lng, nudged clear of pins.
 const areas = [
-  ['Camden', 51.566, -0.156], ['Hackney', 51.565, -0.045], ['Brixton', 51.450, -0.112], ['New Cross', 51.471, -0.034],
+  ['Camden', 51.566, -0.156], ['Hackney', 51.565, -0.045], ['Brixton', 51.441, -0.108], ['New Cross', 51.471, -0.034],
 ].map(([name, lat, lng]) => ({ name, ...toMap(lat, lng) }));
 ---
 <section id="map" class="rule-b gm-inv" style="padding:28px 0 36px" data-ends={gigWeekEnds}>
@@ -39,10 +39,10 @@ const areas = [
   </div>
   <div class="gm-filters" role="group" aria-label="Filter by scene">
     <button type="button" class="gm-chip" data-scene="all" aria-pressed="true">All {gigs.length}</button>
-    {Object.entries(sceneLabels).map(([k, label]) => (
+    {Object.entries(sceneLabels).filter(([k]) => gigs.some((x) => x.scene === k)).map(([k, label]) => (
       <button type="button" class="gm-chip" data-scene={k} aria-pressed="false">{label} {gigs.filter((x) => x.scene === k).length}</button>
     ))}
-    <button type="button" class="gm-chip gm-access-toggle" aria-pressed="false">Step-free only {stepFree}</button>
+    {stepFree > 0 && <button type="button" class="gm-chip gm-access-toggle" aria-pressed="false">Step-free only {stepFree}</button>}
     {cheap > 0 && <button type="button" class="gm-chip gm-cheap-toggle" aria-pressed="false">Free &amp; under £10 {cheap}</button>}
   </div>
   <p class="gm-stale" hidden>This week’s picks are on their way. Check back soon, or get them in the newsletter at the bottom of the page.</p>
