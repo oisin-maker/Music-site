@@ -5,7 +5,7 @@ import { getArticles, sections } from '../../lib/articles.js';
 import { getWireItems, formatDate } from '../../lib/feeds.js';
 
 const articles = getArticles();
-const { items: wire, live } = await getWireItems();
+const { items: wire } = await getWireItems();
 
 // One list: our articles (internal) + The Wire (external), newest first.
 const entries = [
@@ -42,7 +42,7 @@ const navSections = [{ id: 'all', label: 'All' }, ...sections, { id: 'wire', lab
           {outlets.map((o) => (
             <a href={`/news?source=${encodeURIComponent(o)}`} class="side-link" data-filter="source" data-value={o}>{o}</a>
           ))}
-          {!live && <p class="muted" style="font-size:12px">Live feeds unavailable. Showing saved headlines.</p>}
+          {wire.length === 0 && <p class="muted" style="font-size:12px">No London headlines from other outlets right now.</p>}
         </nav>
         <nav aria-label="Elsewhere">
           <div class="side-h">Elsewhere</div>

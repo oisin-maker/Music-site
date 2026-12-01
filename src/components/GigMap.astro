@@ -1,8 +1,11 @@
 ---
-import { gigs, gigWeek, sceneLabels, thames, toMap } from '../data/home.js';
+import { gigs, gigWeek, gigWeekEnds, sceneLabels, thames, toMap } from '../data/home.js';
 import { majorRoads } from '../data/streets.js';
 import { accessLevels } from '../data/venueAccess.js';
 const stepFree = gigs.filter((g) => g.access.level === 'step-free').length;
+// Free or under £10: the lowest price in the listing ('Free–£5', '£8', 'From £7.50').
+const isCheap = (price = '') => /\bfree\b/i.test(price) || Math.min(...(price.match(/£\s?(\d+(?:\.\d+)?)/g) || []).map((m) => parseFloat(m.replace(/[£\s]/g, '')))) < 10;
+const cheap = gigs.filter((g) => isCheap(g.price)).length;
 // Roads and river in the SVG's 400 x 300 space, from real coordinates.
 // Lines are smoothed into gentle curves through the points rather than drawn as straight segments.
 const pt = ([lat, lng]) => { const p = toMap(lat, lng); return [p.x * 4, p.y * 3]; };
@@ -29,7 +32,7 @@ const areas = [
   ['Camden', 51.566, -0.156], ['Hackney', 51.565, -0.045], ['Brixton', 51.450, -0.112], ['New Cross', 51.471, -0.034],
 ].map(([name, lat, lng]) => ({ name, ...toMap(lat, lng) }));
 ---
-<section id="map" class="rule-b gm-inv" style="padding:28px 0 36px">
+<section id="map" class="rule-b gm-inv" style="padding:28px 0 36px" data-ends={gigWeekEnds}>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px">
     <h2 class="label" style="margin:0;font-size:14px">Gig map · {gigs.length} picks this week</h2>
     <span class="muted" style="font-size:12px">{gigWeek} · real listings, curated by Small Rooms</span>
@@ -40,7 +43,9 @@ const areas = [
       <button type="button" class="gm-chip" data-scene={k} aria-pressed="false">{label} {gigs.filter((x) => x.scene === k).length}</button>
     ))}
     <button type="button" class="gm-chip gm-access-toggle" aria-pressed="false">Step-free only {stepFree}</button>
+    {cheap > 0 && <button type="button" class="gm-chip gm-cheap-toggle" aria-pressed="false">Free &amp; under £10 {cheap}</button>}
   </div>
+  <p class="gm-stale" hidden>This week’s picks are on their way. Check back soon, or get them in the newsletter at the bottom of the page.</p>
   <div class="gm">
     <div class="gm-map" role="group" aria-label="Map of this week's picks">
       <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
@@ -50,14 +55,14 @@ const areas = [
       {areas.map((a) => <span class="gm-place" aria-hidden="true" style={`left:${a.x}%;top:${a.y}%`}>{a.name}</span>)}
       <span class="gm-river">River Thames</span>
       {gigs.map((g, i) => (
-        <button class="gm-pin" data-i={i} data-scene={g.scene} data-access={g.access.level} style={`left:${g.x}%;top:${g.y}%`} aria-pressed={i === 0 ? 'true' : 'false'} tabindex="-1" aria-label={`${i + 1}. ${g.day}: ${g.act} at ${g.venue}`}>
+        <button class="gm-pin" data-i={i} data-scene={g.scene} data-access={g.access.level} data-cheap={isCheap(g.price) ? 'yes' : 'no'} style={`left:${g.x}%;top:${g.y}%`} aria-pressed={i === 0 ? 'true' : 'false'} tabindex="-1" aria-label={`${i + 1}. ${g.day}: ${g.act} at ${g.venue}`}>
           <span>{i + 1}</span>
         </button>
       ))}
     </div>
     <ol class="gm-list">
       {gigs.map((g, i) => (
-        <li data-scene={g.scene} data-access={g.access.level}>
+        <li data-scene={g.scene} data-access={g.access.level} data-cheap={isCheap(g.price) ? 'yes' : 'no'}>
           <button class="gm-row" data-i={i} aria-expanded={i === 0 ? 'true' : 'false'}>
             <span class="gm-n">{i + 1}</span>
             <span class="label" style="font-size:13px">{g.day} {g.time}</span>
@@ -113,6 +118,7 @@ const areas = [
   .gm-act { display: block; font-family: var(--cond); font-weight: 700; font-size: 16px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gm-detail { display: flex; flex-direction: column; gap: 10px; padding: 0 0 16px 40px; }
   .gm-pin[hidden], .gm-list > li[hidden] { display: none !important; }
+  .gm-stale { margin: 0; max-width: 640px; font-size: 15px; color: #FAF8F3; }
   .gm-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
   .gm-chip { height: 34px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font-family: var(--cond); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
   .gm-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -169,10 +175,11 @@ const areas = [
   window.addEventListener('resize', spreadPins);
   let scene = 'all';
   let stepFreeOnly = false;
+  let cheapOnly = false;
   const applyFilters = () => {
     let first: string | null = null;
     document.querySelectorAll<HTMLElement>('.gm-pin, .gm-list > li').forEach((el) => {
-      const show = (scene === 'all' || el.dataset.scene === scene) && (!stepFreeOnly || el.dataset.access === 'step-free');
+      const show = (scene === 'all' || el.dataset.scene === scene) && (!stepFreeOnly || el.dataset.access === 'step-free') && (!cheapOnly || el.dataset.cheap === 'yes');
       el.hidden = !show;
       if (show && !first && el.classList.contains('gm-pin')) first = el.dataset.i || null;
     });
@@ -190,4 +197,19 @@ const areas = [
     accToggle.setAttribute('aria-pressed', String(stepFreeOnly));
     applyFilters();
   });
+  const cheapToggle = document.querySelector<HTMLElement>('.gm-cheap-toggle');
+  cheapToggle?.addEventListener('click', () => {
+    cheapOnly = !cheapOnly;
+    cheapToggle.setAttribute('aria-pressed', String(cheapOnly));
+    applyFilters();
+  });
+  // Once the week is over, hide last week's picks rather than show gigs that have already happened.
+  const section = document.getElementById('map');
+  const ends = section?.dataset.ends;
+  if (section && ends && Date.now() > new Date(`${ends}T23:59:59`).getTime()) {
+    section.querySelectorAll<HTMLElement>('.gm-filters, .gm').forEach((el) => (el.hidden = true));
+    const h = section.querySelector('h2'); if (h) h.textContent = 'Gig map · new picks coming';
+    const sub = section.querySelector<HTMLElement>('h2 + .muted'); if (sub) sub.hidden = true;
+    section.querySelector<HTMLElement>('.gm-stale')!.hidden = false;
+  }
 </script>

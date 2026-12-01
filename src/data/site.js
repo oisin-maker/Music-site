@@ -5,5 +5,5 @@ export const site = {
   email: 'hello@example.com',
   // TODO: the legal name of whoever runs Small Rooms (a person, collective or company).
   controller: 'the Small Rooms team',
-  lastReviewed: '26 November 2026',
+  lastReviewed: '1 December 2026',
 };

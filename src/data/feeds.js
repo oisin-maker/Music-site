@@ -1,31 +1,71 @@
-// Outlets pulled into The Wire. Each build fetches these feeds and skips any that fail.
-// The build log prints which feeds worked: check it on your first deploy and fix any URL
-// that fails (most sites list their feed at /feed, /rss or in the page source).
+// The Wire: headlines from other outlets, filtered to London's alternative scene.
+// Each build fetches these feeds and skips any that fail. The build log prints a
+// report of which feeds worked and how many stories passed the filters.
 //
 // Only headlines, dates and short excerpts are shown, always linking back to the source.
 
+// Listed in priority order: when two outlets cover the same story, the one higher up wins.
 export const feeds = [
-  { name: 'NME', badge: 'NME', url: 'https://www.nme.com/feed' },
-  { name: 'Crack Magazine', badge: 'CR', url: 'https://crackmagazine.net/feed/' },
-  { name: 'DJ Mag', badge: 'DJ', url: 'https://djmag.com/feeds/news' },
-  { name: 'Mixmag', badge: 'MX', url: 'https://mixmag.net/rss.xml' },
   { name: 'The Quietus', badge: 'TQ', url: 'https://thequietus.com/feed/' },
+  { name: 'Crack Magazine', badge: 'CR', url: 'https://crackmagazine.net/feed/' },
+  { name: 'Resident Advisor', badge: 'RA', url: 'https://ra.co/xml/news.xml' },
   { name: 'Pitchfork', badge: 'PF', url: 'https://pitchfork.com/feed/feed-news/rss' },
-  // Resident Advisor doesn't publish a public RSS feed as far as we know.
+  { name: 'Guardian Music', badge: 'GU', url: 'https://www.theguardian.com/music/rss' },
+  // NME: British music stories only (see `britishOnly`).
+  { name: 'NME', badge: 'NME', url: 'https://www.nme.com/news/music/feed', britishOnly: true },
+  // Other tier-one outlets covering alternative music.
+  { name: 'Loud and Quiet', badge: 'LQ', url: 'https://www.loudandquiet.com/feed/' },
+  { name: 'Clash', badge: 'CL', url: 'https://www.clashmusic.com/feed/' },
+  { name: 'DIY', badge: 'DIY', url: 'https://diymag.com/feed' },
+  { name: 'Mixmag', badge: 'MX', url: 'https://mixmag.net/rss.xml' },
+  { name: 'DJ Mag', badge: 'DJ', url: 'https://djmag.com/feeds/news' },
+  // DICE is a ticketing app with no public news feed, so it's used for gig map listings instead.
 ];
 
-// How many items to keep per outlet, and in total.
-export const PER_FEED = 12;
+// How many items to read per outlet before filtering, and how many to keep in total.
+export const PER_FEED = 60;
 export const MAX_ITEMS = 60;
 
-// Saved headlines shown only if every live feed fails (e.g. building offline).
-export const fallbackItems = [
-  { source: 'Crack Magazine', badge: 'CR', title: 'Inside the world of DJ Creole Princess', url: 'https://crackmagazine.net/article/profiles/dj-creole-princess-interview/', date: '2026-11-13' },
-  { source: 'Crack Magazine', badge: 'CR', title: 'Mucho Flow 2026 through five key performances', url: 'https://crackmagazine.net/article/long-reads/mucho-flow-2026-review/', date: '2026-11-11' },
-  { source: 'Crack Magazine', badge: 'CR', title: 'In Photos: Simple Things 2026', url: 'https://crackmagazine.net/article/long-reads/in-photos-simple-things-2026/', date: '2026-11-10' },
-  { source: 'Crack Magazine', badge: 'CR', title: 'Decoding… The legacy of Juan Atkins, Godfather of Techno', url: 'https://crackmagazine.net/article/long-reads/decoding-juan-atkins/', date: '2026-11-04' },
-  { source: 'Resident Advisor', badge: 'RA', title: 'Juan Atkins, techno pioneer and Belleville Three member, dies aged 64', url: 'https://ra.co/news/86327', date: '2026-11-01' },
-  { source: 'DJ Mag', badge: 'DJ', title: "Everything But The Girl announce new album, 'Blue Reservoir'", url: 'https://djmag.com/news/everything-girl-announce-new-album-blue-reservoir-share-young-and-dumb-listen', date: '2026-10-29' },
-  { source: 'DJ TechTools', badge: 'DT', title: 'Behringer teases a $300–400 open DJ standalone', url: 'https://djtechtools.com/?p=70343', date: '2026-10-27' },
-  { source: 'DJ Mag', badge: 'DJ', title: 'Boris Brejcha will retire in 2028', url: 'https://djmag.com/news/boris-brejcha-will-retire-2028', date: '2026-10-26' },
+// A story is kept only if it mentions London or one of these London places, venues,
+// festivals or nightlife topics. Whole words only; names with capitals must match exactly
+// (so 'Camden' won't match 'camden' inside a link), lower-case terms ignore case.
+// Avoid ordinary words that would match unrelated stories. Add freely.
+export const londonTerms = [
+  'London', 'Londoner', 'Londoners',
+  // Areas
+  'Camden', 'Hackney', 'Dalston', 'Shoreditch', 'Brixton', 'Peckham', 'Deptford', 'New Cross', 'Tottenham',
+  'Walthamstow', 'Islington', 'Kentish Town', 'Bethnal Green', 'Hoxton', 'Elephant and Castle', 'Croydon',
+  'Lewisham', 'Stratford', 'Hackney Wick', 'Soho', 'Notting Hill', 'Ladbroke Grove', 'Bermondsey', 'Clapham',
+  // Venues and clubs
+  'Roundhouse', 'Electric Ballroom', 'KOKO', 'Corsica Studios', 'Village Underground', 'The Windmill',
+  'The Lexington', 'Scala', 'Islington Assembly Hall', 'Forum Kentish Town', 'O2 Forum', 'EartH', 'MOTH Club',
+  'Oslo Hackney', 'Dublin Castle', 'Dingwalls', 'Troubadour', 'Jazz Cafe', 'Union Chapel',
+  'Barbican', 'Southbank Centre', 'Royal Festival Hall', 'Brixton Academy', 'Electric Brixton', 'Venue MOT',
+  'FOLD', 'Printworks', 'Colour Factory', 'Phonox', 'XOYO', 'Ministry of Sound', 'Hootananny',
+  'The Shacklewell Arms', 'Old Blue Last', 'George Tavern', 'Omeara',   '100 Club', 'Bush Hall', 'Hackney Church', 'Paper Dress', 'The Jago', 'Meridian Water', 'Albany Deptford', 'The Albany',
+  // Festivals, stations and nightlife
+  'Field Day', 'All Points East', 'Wide Awake', 'Mighty Hoopla', 'Meltdown', 'Lovebox', 'Junction 2',
+  'Gala Festival', 'Cross The Tracks', 'Notting Hill Carnival', 'Rinse FM', 'NTS Radio', 'Boiler Room London',
+  'Night Czar', 'night-time economy', 'nighttime economy', 'Night Tube', 'Music Venue Trust',
 ];
+
+// Stories about mainstream TV shows and mainstream pop are dropped. Add freely.
+export const excludeTerms = [
+  'X Factor', "Britain's Got Talent", 'The Voice', 'Strictly Come Dancing', 'Love Island', 'American Idol', 'Pop Idol',
+  'Masked Singer', "I'm A Celebrity", 'Big Brother', 'Dancing On Ice', 'Eurovision', 'Glee', 'Saturday Night Live',
+  'Taylor Swift', 'Ed Sheeran', 'Coldplay', 'Adele', 'Harry Styles', 'One Direction', 'Little Mix', 'Olly Murs',
+  'Robbie Williams', 'Lewis Capaldi', 'Sam Smith', 'Dua Lipa', 'Beyoncé', 'Beyonce', 'Justin Bieber', 'Drake',
+  'Ariana Grande', 'Sabrina Carpenter', 'Lady Gaga', 'Kylie', 'Rita Ora', 'Calvin Harris', 'Westlife', 'Take That',
+  'Spice Girls', 'Oasis reunion', 'Royal Variety', 'BRIT Awards', 'Brit Awards', 'Grammy', 'Grammys',
+];
+
+// For NME (`britishOnly`), a story must also look British.
+export const britishTerms = [
+  'UK', 'British', 'Britain', 'England', 'English', 'Scotland', 'Scottish', 'Wales', 'Welsh', 'Northern Ireland',
+  'Manchester', 'Glasgow', 'Bristol', 'Leeds', 'Liverpool', 'Birmingham', 'Sheffield', 'Brighton', 'Newcastle',
+  'Glastonbury', 'Leeds Festival',
+];
+
+// Shown only if every live feed fails (e.g. building offline). Left empty on purpose:
+// saved headlines go stale and may not meet the rules above.
+export const fallbackItems = [];
