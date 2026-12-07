@@ -149,4 +149,24 @@ export const venueAccess = {
     summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
     extras: [], source: null, sourceLabel: null,
   },
+  'George Tavern': {
+    level: 'unknown', checked: '7 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The 100 Club': {
+    level: 'unknown', checked: '7 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Fox & Firkin': {
+    level: 'unknown', checked: '7 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Lower Third': {
+    level: 'unknown', checked: '7 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
 };
