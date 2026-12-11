@@ -150,3 +150,22 @@ img { max-width: 100%; display: block; }
 /* Two-tone focus ring: black inner ring shows on light backgrounds, amber outer ring on dark ones */
 :focus-visible { outline: 3px solid #161513; outline-offset: 0; box-shadow: 0 0 0 7px #FFB800 !important; }
 [tabindex="-1"]:focus { outline: none; }
+
+/* Film look: a fine grain texture over every photo, and a slightly faded, warm film tone.
+   Applied by styling only, so the original photos are untouched and new ones get it automatically.
+   Add class="film" to any new photo container. */
+:root { --film-tone: contrast(1.05) saturate(0.84) sepia(0.1) brightness(0.97); }
+.film, .art, .hero-img { position: relative; isolation: isolate; }
+.film::after, .art::after, .hero-img::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: url(/images/film-grain.png) repeat; background-size: 192px;
+  mix-blend-mode: overlay; opacity: 0.55;
+}
+.film img, .art img { filter: var(--film-tone); }
+.hero-img { filter: var(--film-tone); }
+/* A second, faint grain layer so the texture also shows in the darkest parts, as real film grain does. */
+.film::before, .art::before, .hero-img::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: url(/images/film-grain.png) repeat; background-size: 192px; background-position: 61px 37px;
+  mix-blend-mode: screen; opacity: 0.09;
+}

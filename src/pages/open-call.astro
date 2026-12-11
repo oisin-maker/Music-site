@@ -58,9 +58,9 @@ const faqs = [
         </div>
       </div>
       <div class="oc-photos" aria-hidden="true">
-        <figure style="--drop:0"><img src="/images/opencall/dance.webp" alt="" /></figure>
-        <figure style="--drop:1"><img src="/images/opencall/band.webp" alt="" /></figure>
-        <figure style="--drop:0"><img src="/images/opencall/rap.webp" alt="" /></figure>
+        <figure class="film" style="--drop:0"><img src="/images/opencall/dance.webp" alt="" /></figure>
+        <figure class="film" style="--drop:1"><img src="/images/opencall/band.webp" alt="" /></figure>
+        <figure class="film" style="--drop:0"><img src="/images/opencall/rap.webp" alt="" /></figure>
       </div>
     </div>
   </section>
@@ -91,7 +91,7 @@ const faqs = [
     </section>
 
     <section class="oc-sec oc-who" aria-labelledby="who">
-      <img src="/images/photos/studio.webp" alt="Black-and-white photo of a producer standing in a home studio beside the speakers and a keyboard" loading="lazy" />
+      <div class="film oc-who-photo"><img src="/images/photos/studio.webp" alt="Black-and-white photo of a producer standing in a home studio beside the speakers and a keyboard" loading="lazy" /></div>
       <div>
         <h2 id="who">Who should pitch</h2>
         <p>Whether you live, work or grew up in London, or the scene you want to cover is here. You don’t need to have been published or studied journalism.</p>
@@ -175,7 +175,8 @@ const faqs = [
   .oc-note { font-size: 12px; color: #B9B2A8; }
   .oc-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
   .oc-photos figure { margin: 0; transform: translateY(calc(var(--drop) * 36px)); }
-  .oc-photos img { width: 100%; aspect-ratio: 38 / 100; object-fit: cover; border-radius: 6px; }
+  .oc-photos figure { border-radius: 6px; overflow: hidden; }
+  .oc-photos img { display: block; width: 100%; aspect-ratio: 38 / 100; object-fit: cover; border-radius: 6px; }
 
   .oc-strip { list-style: none; margin: 0; padding: 28px var(--gutter); display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; background: var(--red); color: #fff; }
   .oc-strip li { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45; }
@@ -199,7 +200,8 @@ const faqs = [
   .oc-wants li { padding: 14px 0; border-bottom: 1px solid var(--red-soft); font-size: 14px; }
 
   .oc-who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: center; }
-  .oc-who img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
+  .oc-who-photo { border-radius: 8px; overflow: hidden; }
+  .oc-who img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
   .oc-who p { margin: 14px 0 0; max-width: 680px; }
 
   .oc-steps { list-style: none; margin: 24px 0 0; padding: 24px 0 28px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; border-top: 1px solid var(--ink); border-bottom: var(--line); }
@@ -248,7 +250,7 @@ const faqs = [
     .oc-formats li:nth-child(3) { border-left: 0; padding-left: 0; }
     .oc-formats li:nth-child(n+3) { border-top: 1px solid var(--red-soft); }
     .oc-steps { grid-template-columns: 1fr 1fr; }
-    .oc-who img { max-width: 420px; }
+    .oc-who-photo { max-width: 420px; }
   }
   @media (max-width: 600px) {
     .oc-strip, .oc-formats, .oc-row { grid-template-columns: 1fr; }
