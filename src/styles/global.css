@@ -92,7 +92,7 @@ img { max-width: 100%; display: block; }
 /* Footer */
 .site-footer { margin-top: 56px; background: var(--ink); color: var(--paper); padding: 48px var(--gutter) 32px; }
 .site-footer a:hover { color: #FF8A8A; }
-.site-footer .logo { font-size: clamp(64px, 10vw, 120px); line-height: 0.85; }
+.site-footer .logo { font-size: clamp(36px, 14.5vw, 120px); line-height: 0.85; }
 .site-footer input { height: 44px; width: 280px; max-width: 100%; padding: 0 16px; border: 1px solid var(--paper); border-radius: 999px; background: transparent; color: var(--paper); font-family: var(--mono); font-size: 13px; }
 
 @media (max-width: 900px) {

@@ -126,7 +126,7 @@ const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', mon
   .wire-card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 200px; padding: 20px; border-right: 1px solid var(--red-soft); }
   .src-badge { width: 40px; height: 40px; border-radius: 999px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--cond); font-weight: 700; font-size: 12px; }
   @media (max-width: 900px) {
-    .two-col, .two-equal { grid-template-columns: 1fr; }
+    .two-col, .two-equal { grid-template-columns: minmax(0, 1fr); }
     .col-l { border-right: 0; padding-right: 0; }
     .col-r { padding-left: 0; }
   }

@@ -242,7 +242,7 @@ const faqs = [
   .oc-faq p { margin: 0 0 18px; max-width: 760px; }
 
   @media (max-width: 900px) {
-    .oc-hero-body, .oc-split, .oc-who, .oc-box { grid-template-columns: 1fr; gap: 28px; }
+    .oc-hero-body, .oc-split, .oc-who, .oc-box { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .oc-hero-body { padding-top: 120px; }
     .oc-photos { max-width: 520px; }
     .oc-strip { grid-template-columns: 1fr 1fr; }
@@ -253,10 +253,10 @@ const faqs = [
     .oc-who-photo { max-width: 420px; }
   }
   @media (max-width: 600px) {
-    .oc-strip, .oc-formats, .oc-row { grid-template-columns: 1fr; }
+    .oc-strip, .oc-formats, .oc-row { grid-template-columns: minmax(0, 1fr); }
     .oc-formats li { padding-left: 0; border-left: 0 !important; }
     .oc-formats li + li { border-top: 1px solid var(--red-soft); }
-    .oc-steps { grid-template-columns: 1fr; }
+    .oc-steps { grid-template-columns: minmax(0, 1fr); }
     .oc-box { padding: 28px 22px; }
     .oc-form { padding: 20px; }
     .oc-photos figure { transform: translateY(calc(var(--drop) * 20px)); }
