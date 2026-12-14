@@ -169,4 +169,29 @@ export const venueAccess = {
     summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
     extras: [], source: null, sourceLabel: null,
   },
+  'Colours': {
+    level: 'unknown', checked: '14 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Cafe OTO': {
+    level: 'unknown', checked: '14 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'EartH': {
+    level: 'unknown', checked: '14 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Night Tales': {
+    level: 'unknown', checked: '14 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Victoria': {
+    level: 'unknown', checked: '14 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
 };
