@@ -4,7 +4,7 @@ standfirst: "From 2027, the festival will send £1 from each ticket to the LIVE 
 section: news
 kicker: "News"
 date: 2026-12-15
-author: "Small Rooms news team"
+author: "News Team"
 tags: [Grassroots venues, Festivals]
 art: b
 image: "/images/photos/glastonbury-pyramid.webp"
