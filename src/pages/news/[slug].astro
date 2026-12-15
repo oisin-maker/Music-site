@@ -60,7 +60,7 @@ const sectionLabel = sections.find((s) => s.id === article.section)?.label || 'N
         <Content />
         <div class="author-box">
           <span class="author-initials">{article.author.split(/[\s&]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2)}</span>
-          <span><strong>{article.author}</strong> writes for Small Rooms.</span>
+          {/team$/i.test(article.author) ? <span>From the <strong>{article.author}</strong>.</span> : <span><strong>{article.author}</strong> writes for Small Rooms.</span>}
         </div>
       </article>
 

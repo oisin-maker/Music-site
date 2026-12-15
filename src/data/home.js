@@ -65,6 +65,11 @@ export const quizPools = {
     { prompt: 'Channel One Sound System was founded by Mikey Dread and which brother?', options: ['Jah T', 'Jah Shaka', 'Daddy Freddy', 'Aba Shanti'], answer: 0, explain: 'Mikey Dread and Jah T started Channel One in 1979; it’s been a Carnival fixture for decades.' },
     { prompt: 'XOYO, the club known for its long DJ residencies, is in which area?', options: ['Shoreditch', 'Brixton', 'Camden', 'Peckham'], answer: 0, explain: 'XOYO is on Cowper Street, just off Old Street in Shoreditch.' },
     { prompt: 'Plastic People, the tiny club on Curtain Road, closed in which year?', options: ['2009', '2012', '2015', '2019'], answer: 2, explain: 'It closed at the start of 2015, after nearly two decades as one of London’s most influential small rooms.' },
+    { prompt: 'Kiss FM started life as a London pirate station in which year?', options: ['1979', '1985', '1992', '1997'], answer: 1, explain: 'Kiss began broadcasting illegally in 1985 and won a legal licence in 1990.' },
+    { prompt: 'fabric’s Room One is famous for what kind of dancefloor?', options: ['A glass floor', 'A sprung wooden floor', 'A “bodysonic” floor that vibrates with the bass', 'A revolving floor'], answer: 2, explain: 'Speakers under the floor let you feel the low end through your feet.' },
+    { prompt: 'The Blitz, the club that launched the New Romantics, was in which part of London?', options: ['Covent Garden', 'Camden', 'Brixton', 'Shoreditch'], answer: 0, explain: 'Steve Strange and Rusty Egan’s Tuesday nights at the Blitz on Great Queen Street became the stuff of legend.' },
+    { prompt: 'Shy FX and T Power had a top 10 hit with “Shake Ur Body” in which year?', options: ['1996', '1999', '2005', '2002'], answer: 3, explain: 'It brought drum & bass back into the charts in 2002.' },
+    { prompt: 'Pete Tong’s long-running Radio 1 show was called what?', options: ['The Essential Selection', 'Dance Anthems', 'The Annie Mac Show', 'Club Classics'], answer: 0, explain: 'His Essential Selection ran on Radio 1 for decades and gave us rhyming slang: “It’s all gone Pete Tong.”' },
   ],
   bands: [
     { prompt: 'Which south London pub became home to the post-punk scene behind black midi and Shame?', options: ['The Windmill, Brixton', 'The Lexington, Angel', 'The Shacklewell Arms, Dalston', 'The George Tavern, Stepney'], answer: 0, explain: 'The Windmill in Brixton gave both bands their early gigs.' },
@@ -85,6 +90,11 @@ export const quizPools = {
     { prompt: 'The first Rough Trade shop opened in 1976 near which west London neighbourhood?', options: ['Ladbroke Grove', 'Hammersmith', 'Chelsea', 'Shepherd’s Bush'], answer: 0, explain: 'It opened on Kensington Park Road, by Ladbroke Grove, and soon became a label too.' },
     { prompt: 'David Bowie was born in which south London area?', options: ['Bromley', 'Peckham', 'Lewisham', 'Brixton'], answer: 3, explain: 'He was born in Brixton in 1947; a mural of him on Tunstall Road became a memorial in 2016.' },
     { prompt: 'The Electric Ballroom is in which part of London?', options: ['Islington', 'Camden', 'Kentish Town', 'Hackney'], answer: 1, explain: 'It’s on Camden High Street, next to Camden Town station.' },
+    { prompt: 'Ronnie Scott’s jazz club first opened in Soho in which year?', options: ['1945', '1959', '1968', '1974'], answer: 1, explain: 'Ronnie Scott and Pete King opened it in a basement on Gerrard Street in 1959, before it moved to Frith Street.' },
+    { prompt: 'The Eventim Apollo in Hammersmith was long known by which name?', options: ['The Hammersmith Palais', 'The Hammersmith Odeon', 'The Rainbow', 'The Lyceum'], answer: 1, explain: 'It was the Hammersmith Odeon for decades, where Bowie retired Ziggy Stardust in 1973.' },
+    { prompt: 'The Clash released London Calling in which year?', options: ['1977', '1983', '1979', '1981'], answer: 2, explain: 'It came out in the UK in December 1979.' },
+    { prompt: 'Which Islington venue is a working church, known for candlelit gigs?', options: ['Union Chapel', 'St Pancras Old Church', 'St John-at-Hackney', 'Christ Church Spitalfields'], answer: 0, explain: 'Union Chapel on Compton Terrace still holds services alongside its gigs.' },
+    { prompt: 'Suede formed in London in which year?', options: ['1985', '1993', '1997', '1989'], answer: 3, explain: 'Brett Anderson and Justine Frischmann put an ad in the NME in 1989; Bernard Butler answered it.' },
   ],
   rap: [
     { prompt: 'Dizzee Rascal won the Mercury Prize in 2003 with which debut album?', options: ['Maths + English', 'Boy in da Corner', 'Showtime', 'Treddin’ on Thin Ice'], answer: 1, explain: 'Boy in da Corner made grime front-page news. Dizzee was 18.' },
@@ -106,6 +116,11 @@ export const quizPools = {
     { prompt: 'Krept and Konan are a rap duo from which part of south London?', options: ['Brixton', 'Peckham', 'Gipsy Hill', 'Deptford'], answer: 2, explain: 'The pair came up in Gipsy Hill and West Norwood.' },
     { prompt: 'Who created the grime clash DVDs Lord of the Mics?', options: ['Jammer', 'Wiley', 'Skepta', 'Logan Sama'], answer: 0, explain: 'Jammer filmed MCs going head to head in his basement in Leytonstone.' },
     { prompt: 'Dizzee Rascal’s 2009 No. 1 “Bonkers” was made with which producer?', options: ['Calvin Harris', 'Armand Van Helden', 'Mark Ronson', 'Shy FX'], answer: 1, explain: 'Bonkers was a collaboration with American house producer Armand Van Helden.' },
+    { prompt: 'Kano’s 2005 debut album is called what?', options: ['Home Sweet Home', 'London Town', 'Made in the Manor', 'Method to the Maadness'], answer: 0, explain: 'It included “P’s and Q’s” and “Typical Me”.' },
+    { prompt: 'Ghetts used to perform under which name?', options: ['Ghetto', 'G-Man', 'Justin Clarke', 'Rebel'], answer: 0, explain: 'He came up in grime as Ghetto, and later changed it to Ghetts.' },
+    { prompt: 'Which MC had a hit in 2004 with “Pow! (Forward)”?', options: ['Wiley', 'Lethal Bizzle', 'Kano', 'Tinchy Stryder'], answer: 1, explain: 'It was so rowdy in clubs that some reportedly stopped playing it.' },
+    { prompt: 'Little Simz plays which character in Top Boy?', options: ['Jaq', 'Lauryn', 'Shelley', 'Becky'], answer: 2, explain: 'She played Shelley in the Netflix revival of the series.' },
+    { prompt: 'Big Shaq, behind “Man’s Not Hot”, is a character created by which comedian?', options: ['Michael Dapaah', 'Mo Gilligan', 'Kae Kurd', 'Babatúndé Aléshé'], answer: 0, explain: 'The track came from a Fire in the Booth parody in 2017 and went global.' },
   ],
 };
 // Order the scenes appear in each day.
