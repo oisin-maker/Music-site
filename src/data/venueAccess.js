@@ -194,4 +194,24 @@ export const venueAccess = {
     summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
     extras: [], source: null, sourceLabel: null,
   },
+  'KOKO': {
+    level: 'unknown', checked: '21 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'The Jazz Cafe': {
+    level: 'unknown', checked: '21 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Village Underground': {
+    level: 'unknown', checked: '21 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
+  'Brixton Jamm': {
+    level: 'unknown', checked: '21 Dec 2026',
+    summary: 'We couldn’t find access information published by the venue. Contact them before you go.',
+    extras: [], source: null, sourceLabel: null,
+  },
 };
